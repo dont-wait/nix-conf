@@ -136,12 +136,58 @@
           transition: .15s !important;
         }
 
+        /*  Urlbar: square, styled like the tabs  */
+        :root {
+            --urlbar-container-radius: 0px !important;
+            --urlbar-toolbar-radius: 0px !important;
+            --toolbarbutton-border-radius: 0px !important;
+        }
+
+        /* surfaces: bar, expanded dropdown, result rows, search-mode button */
+        #urlbar-background,
+        #urlbar[breakout][breakout-extend] > #urlbar-background,
+        #urlbar-searchmode-switcher,
+        .urlbarView-row,
+        .urlbarView-row-inner {
+            border-radius: 0 !important;
+        }
+
+        /* idle: flat, faint underline */
+        #urlbar:not([focused]):not([breakout-extend]) > #urlbar-background {
+            box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--tab-accent) 25%, transparent) !important;
+        }
+
+        /* hover: tint like a hovered tab */
+        #urlbar:hover:not([focused]) > #urlbar-background {
+            background: color-mix(in srgb, var(--tab-accent) 7%, transparent) !important;
+        }
+
+        /* focused / open: same look as the selected tab */
+        #urlbar[focused] > #urlbar-background,
+        #urlbar[breakout][breakout-extend] > #urlbar-background {
+            background: color-mix(in srgb, var(--tab-accent) 14%, var(--toolbar-bgcolor, #1e1e2e)) !important;
+            outline: 1px solid var(--tab-accent) !important;
+            outline-offset: -1px !important;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--tab-accent) 35%, transparent) !important;
+        }
+
+        /* search-mode button: flat, accent on hover */
+        #urlbar-searchmode-switcher {
+            transition: background .2s ease !important;
+        }
+        #urlbar-searchmode-switcher:hover {
+            background: color-mix(in srgb, var(--tab-accent) 18%, transparent) !important;
+        }
+
+        /* dropdown rows: accent highlight on selection */
+        .urlbarView-row[selected] > .urlbarView-row-inner,
+        .urlbarView-row:hover > .urlbarView-row-inner {
+            background: color-mix(in srgb, var(--tab-accent) 16%, transparent) !important;
+        }
+
         /*  Removes the background from the urlbar while not in use  */
-        #urlbar:not(:hover):not([breakout][breakout-extend]) {
-            > #urlbar-background {
-                box-shadow: none !important;
-                background: #0000 !important;
-            }
+        #urlbar:not(:hover):not([focused]):not([breakout][breakout-extend]) > #urlbar-background {
+            background: #0000 !important;
         }
 
         /*  Removes annoying border  */

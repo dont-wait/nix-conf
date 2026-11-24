@@ -99,7 +99,8 @@ in
 
     screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-    spawn-at-startup "fcitx5"
+    // Replace any XDG-autostart instance launched before Niri's Wayland socket.
+    spawn-at-startup "fcitx5" "--replace"
     spawn-at-startup "dunst"
     spawn-at-startup "udiskie" "--tray"
     // Diagnose post-output-switch lag using Look's regular window path.

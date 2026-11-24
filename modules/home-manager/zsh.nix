@@ -88,6 +88,7 @@ in
         gpr = "git pull origin";
         risk = "lgtm risk --base origin/main";
         ssh = "ghostty +ssh --";
+        claude-work = "CLAUDE_CONFIG_DIR=$HOME/.claude-work claude";
       } // lib.optionalAttrs config.programs.jujutsu.enable {
         j = "jj";
         jl = "jj log";

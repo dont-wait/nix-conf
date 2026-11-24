@@ -118,6 +118,7 @@
     vscode
     platformio-core
     webkitgtk_4_1
+    glab
   ];
 
   xdg.mimeApps.enable = true;
