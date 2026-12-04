@@ -110,6 +110,9 @@
 
   programs.niri.enable = true;
 
+  # Hyprland session for testing lookapp blur (kunkka19xx/look#734).
+  programs.hyprland.enable = true;
+
   # Let niri-session inherit the complete user PATH from Home Manager.
   systemd.user.services.niri.enableDefaultPath = false;
 

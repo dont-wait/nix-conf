@@ -29,6 +29,7 @@
     ../../modules/home-manager/sway.nix
     ../../modules/home-manager/waybar.nix
     ../../modules/home-manager/niri.nix
+    ../../modules/home-manager/hyprland.nix
     ../../modules/home-manager/jj.nix
 
   ];
