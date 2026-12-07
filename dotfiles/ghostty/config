@@ -2,7 +2,7 @@ font-family = "Inconsolata Nerd Font Mono"
 font-size = 19
 #0.94
 background-opacity = 0.88
-background-blur = false
+background-blur = true
 title = ""
 theme = Catppuccin Macchiato
 cursor-opacity = 0.65

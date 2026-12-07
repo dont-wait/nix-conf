@@ -4,10 +4,39 @@ let
   wallpaperPath = ../../dotfiles/bg/nix-girl2.png;
   swaybg = "${pkgs.swaybg}/bin/swaybg";
   waybar = "${pkgs.waybar}/bin/waybar";
+  wallpaperDir = ../../dotfiles/bg;
+  waybarConfig = "${config.xdg.configHome}/waybar/hyprland.json";
+  # Reuse the niri bar (same modules on the right), swapping only the IPC modules.
+  niriBar = builtins.fromJSON config.xdg.configFile."waybar/niri.json".text;
+  hyprBar =
+    (removeAttrs niriBar [ "niri/workspaces" "niri/window" ])
+    // {
+      modules-left = [ "hyprland/workspaces" "hyprland/window" ];
+      "hyprland/workspaces" = {
+        all-outputs = true;
+        disable-scroll = true;
+        format = "{id}";
+      };
+      "hyprland/window".format = "{title}";
+    };
+  randomWallpaper = pkgs.writeShellScript "hypr-random-wallpaper" ''
+    pkill swaybg
+    exec ${swaybg} -i "$(find ${wallpaperDir} -type f | shuf -n1)" -m fill
+  '';
+  # Same toggle as niri.nix / sway.nix (showmethekey keycast).
+  keycastToggle = pkgs.writeShellScript "keycast-toggle" ''
+    if pgrep -f showmethekey-gtk >/dev/null; then
+      pkill -f showmethekey-gtk
+    else
+      exec ${pkgs.callPackage ../../pkgs/showmethekey.nix { }}/bin/showmethekey-gtk -A -C
+    fi
+  '';
   # Hyprland session used to test lookapp blur (kunkka19xx/look#734).
   # Plain config file like niri.nix, so the module is easy to swap.
 in
 {
+  xdg.configFile."waybar/hyprland.json".text = builtins.toJSON hyprBar;
+
   xdg.configFile."hypr/hyprland.conf".text = ''
     monitor = eDP-1, preferred, 0x0, 1
     monitor = HDMI-A-1, 1920x1080@60, 1920x0, 1
@@ -20,7 +49,7 @@ in
     exec-once = blueman-applet
     exec-once = nm-applet
     exec-once = env LOOK_NO_LAYER_SHELL=1 lookapp
-    exec-once = ${waybar}
+    exec-once = ${waybar} -c ${waybarConfig}
     exec-once = ${swaybg} -i ${wallpaperPath} -m fill
 
     input {
@@ -65,6 +94,21 @@ in
     bind = $mod, F, fullscreen
     bind = $mod SHIFT, E, exit
     bind = $mod ALT, L, exec, swaylock
+    bind = $mod SHIFT, N, exec, ${randomWallpaper}
+    bind = $mod SHIFT, C, exec, ${keycastToggle}
+    bind = $mod SHIFT, D, exec, zathura
+    bind = $mod SHIFT, P, exec, wdisplays
+    bind = $mod, V, togglefloating
+    bind = $mod, B, exec, hyprctl dispatch togglestatusbar
+    bind = $mod, Print, exec, grim - | wl-copy
+    bind = $mod SHIFT, S, exec, grim -g "$(slurp)" - | wl-copy
+    bind = $mod SHIFT, Print, exec, grim -o $(hyprctl activewindow -j | jq -r '.address') - | wl-copy
+
+    bindel = , XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+    bindel = , XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 6%-
+    bindl = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    bindel = , XF86MonBrightnessUp, exec, brightnessctl set +5%
+    bindel = , XF86MonBrightnessDown, exec, brightnessctl set 5%-
 
     bind = $mod, H, movefocus, l
     bind = $mod, L, movefocus, r
