@@ -266,6 +266,7 @@ in
         Mod+Shift+C repeat=false { spawn "${keycastToggle}"; }
 
         Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+        Mod+O { toggle-overview; }
     }
   '';
 }

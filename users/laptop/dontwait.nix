@@ -91,6 +91,7 @@
     libreoffice-qt
     hunspell
     mpv
+    kdePackages.kdenlive
     pavucontrol
     android-tools
 
