@@ -146,8 +146,10 @@
     settings = {
       default_session = {
         # Sway remains the fallback/default; press F3 in tuigreet to choose Niri.
+        # --background matrix starts the matrix rain right away (F4 still opens
+        # the animation switcher).
         # Use NixOS desktop entries: Niri's Exec is niri-session, not bare niri.
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd sway";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --background matrix --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd sway";
         user = "greeter";
       };
     };
