@@ -167,7 +167,7 @@ in
             workspace 1 output eDP-1
             for_window [class=".*"] border pixel 0
             for_window [class="^(firefox|Brave-browser)$"] move container to workspace 2
-            for_window [class="^(Spotify|discord-ptb)$"] move container to workspace 9
+            for_window [class="^(Spotify|discord|Discord)$"] move container to workspace 9
             for_window [class="Polybar"] floating enable, border none, sticky enable
             for_window [title="Look"] floating enable, border none
 

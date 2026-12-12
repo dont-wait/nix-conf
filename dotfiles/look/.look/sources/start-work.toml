@@ -4,6 +4,6 @@ icon = "🌅"
 aliases = ["work", "morning"]
 do = [
   "ghostty --gtk-single-instance=true",
-  "DiscordPTB",
+  "Discord",
   "xdg-open https://github.com",
 ]

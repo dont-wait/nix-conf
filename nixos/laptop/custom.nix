@@ -28,7 +28,9 @@
     lazygit
     tlrc
     gnumake
-    discord-ptb
+    (discord.override {
+      commandLineArgs = "--enable-features=VaapiVideoEncoder,VaapiVideoDecoder,UseOzonePlatform --ozone-platform=wayland";
+    })
     fastfetch
     tree
     btop
@@ -53,6 +55,7 @@
       builtins.elem (lib.getName pkg) [
         "spotify"
         "spotify-spotx"
+        "discord"
       ];
     overlays = [ inputs.spotx-nix.overlays.default ];
   };
