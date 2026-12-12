@@ -43,7 +43,7 @@
     spotify-spotx
     (pkgs.callPackage ../../pkgs/showmethekey.nix { }) # on-screen keys, keycast style
 
-    inputs.nixgl.packages.${pkgs.system}.nixGLIntel
+    inputs.nixgl.packages.${pkgs.stdenv.hostPlatform.system}.nixGLIntel
 
     gcc-arm-embedded
     picotool

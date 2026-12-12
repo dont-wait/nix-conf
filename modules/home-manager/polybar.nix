@@ -5,7 +5,7 @@
 }:
 
 let
-  pkgs-stable = inputs.nixpkgs-stable.legacyPackages.${pkgs.system};
+  pkgs-stable = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   bg = "#cc1e1e2e";
   tr = "#00000000";
 in
