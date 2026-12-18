@@ -43,6 +43,10 @@
   services.rex.enable = true;
   programs.ssh.enable = true;
   programs.zalo.enable = true;
+  programs.obsidian = {
+    enable = true;
+    vaults.notes.target = "Documents/Obsidian";
+  };
 
   within = {
     neovim.enable = true;

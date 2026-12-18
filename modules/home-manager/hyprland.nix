@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  wallpaperPath = ../../dotfiles/bg/nix-girl2.png;
+  wallpaperPath = ../../dotfiles/bg/girl_buildings_city_1060155_1920x1080.jpg;
   swaybg = "${pkgs.swaybg}/bin/swaybg";
   waybar = "${pkgs.waybar}/bin/waybar";
   wallpaperDir = ../../dotfiles/bg;

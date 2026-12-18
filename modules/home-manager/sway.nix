@@ -6,7 +6,7 @@
 }:
 let
   mod = "Mod4";
-  wallpaperPath = "$HOME/Documents/git/nix-conf/dotfiles/bg/miyamoto-musashi-5k-3840x2160-15210.jpg";
+  wallpaperPath = "$HOME/Documents/git/nix-conf/dotfiles/bg/girl_buildings_city_1060155_1920x1080.jpg";
   scratchpadToggle = pkgs.writeShellScript "sway-scratchpad-toggle" ''
     set -eu
 
