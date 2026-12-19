@@ -257,14 +257,6 @@
             border-radius: 0 !important;
         }
 
-        /* focused tab keeps a fixed width; other tabs shrink/grow normally */
-        .tabbrowser-tab[selected]:not([pinned]) {
-            flex: none !important;
-            width: 200px !important;
-            min-width: 200px !important;
-            max-width: 200px !important;
-        }
-
         /* tab animations (colors/opacity only, no size changes) */
         .tabbrowser-tab .tab-background {
             transition: background .25s ease, outline-color .25s ease, box-shadow .25s ease !important;
