@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 let
+  browser = config.home.sessionVariables.BROWSER or "firefox";
   wallpaperPath = ../../dotfiles/bg/girl_buildings_city_1060155_1920x1080.jpg;
   swaybg = "${pkgs.swaybg}/bin/swaybg";
   waybar = "${pkgs.waybar}/bin/waybar";
@@ -88,7 +89,7 @@ in
     bind = $mod, Return, exec, ghostty
     bind = $mod, D, exec, fuzzel
     bind = ALT, Space, exec, ${pkgs.glib}/bin/gdbus call --session --dest com.look.Desktop --object-path /com/look/Desktop --method com.look.Desktop.Toggle
-    bind = $mod SHIFT, F, exec, firefox
+    bind = $mod SHIFT, F, exec, ${browser}
     bind = $mod SHIFT, Q, killactive
     bind = $mod SHIFT, Space, togglefloating
     bind = $mod, F, fullscreen

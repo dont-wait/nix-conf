@@ -27,26 +27,30 @@ end, { desc = "Copy absolute path to clipboard" })
 -- open the current file in browser
 vim.keymap.set("n", "<leader>ob", function()
 	local file_path = vim.fn.expand("%:p") -- get the current file path
-	if file_path ~= "" then
-		local cmd
-		if vim.fn.has("mac") == 1 then
-			local firefox_installed = vim.fn.system("which /Applications/Firefox.app/Contents/MacOS/firefox")
-			if firefox_installed == "" then
-				cmd = "open -a 'Google Chrome' " .. file_path
-			else
-				cmd = "open -a 'Firefox' " .. file_path
-			end
-		else
-			local firefox_path = vim.fn.system("which firefox"):gsub("\n", "")
-			local has_firefox = firefox_path ~= ""
-			if has_firefox then
-				cmd = "google-chrome " .. file_path
-			end
-			cmd = "firefox " .. file_path
-		end
-		os.execute(cmd .. " &")
-	else
+	if file_path == "" then
 		print("No file to open")
+		return
+	end
+
+	local browser = vim.env.BROWSER
+	if browser and browser ~= "" then
+		vim.fn.jobstart({ browser, file_path }, { detach = true })
+		return
+	end
+
+	if vim.fn.has("mac") == 1 then
+		local firefox_installed = vim.fn.system("which /Applications/Firefox.app/Contents/MacOS/firefox")
+		if firefox_installed == "" then
+			vim.fn.jobstart({ "open", "-a", "Google Chrome", file_path }, { detach = true })
+		else
+			vim.fn.jobstart({ "open", "-a", "Firefox", file_path }, { detach = true })
+		end
+	elseif vim.fn.executable("brave") == 1 then
+		vim.fn.jobstart({ "brave", file_path }, { detach = true })
+	elseif vim.fn.executable("firefox") == 1 then
+		vim.fn.jobstart({ "firefox", file_path }, { detach = true })
+	else
+		vim.fn.jobstart({ "xdg-open", file_path }, { detach = true })
 	end
 end, { desc = "Open current file in browser" })
 

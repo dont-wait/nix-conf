@@ -6,6 +6,34 @@
   ...
 }:
 
+let
+  browsers = {
+    brave = {
+      command = "brave";
+      desktop = "brave-browser.desktop";
+    };
+    firefox = {
+      command = "firefox";
+      desktop = "firefox.desktop";
+    };
+  };
+
+  # Swap here between `browsers.brave` and `browsers.firefox`
+  defaultBrowser = browsers.brave;
+
+  webMimeTypes = [
+    "text/html"
+    "application/xhtml+xml"
+    "application/x-extension-htm"
+    "application/x-extension-html"
+    "application/x-extension-shtml"
+    "application/x-extension-xhtml"
+    "application/x-extension-xht"
+    "x-scheme-handler/http"
+    "x-scheme-handler/https"
+    "x-scheme-handler/chrome"
+  ];
+in
 {
   imports = [
     inputs.rex.homeManagerModules.default
@@ -128,24 +156,16 @@
   ];
 
   xdg.mimeApps.enable = true;
-  xdg.mimeApps.defaultApplications = {
-    "application/pdf" = [ "org.pwmt.zathura.desktop" ];
-    "application/epub+zip" = [ "org.pwmt.zathura.desktop" ];
-
-    "text/html" = [ "firefox.desktop" ];
-    "application/xhtml+xml" = [ "firefox.desktop" ];
-    "application/x-extension-htm" = [ "firefox.desktop" ];
-    "application/x-extension-html" = [ "firefox.desktop" ];
-    "application/x-extension-shtml" = [ "firefox.desktop" ];
-    "application/x-extension-xhtml" = [ "firefox.desktop" ];
-    "application/x-extension-xht" = [ "firefox.desktop" ];
-    "x-scheme-handler/http" = [ "firefox.desktop" ];
-    "x-scheme-handler/https" = [ "firefox.desktop" ];
-    "x-scheme-handler/chrome" = [ "firefox.desktop" ];
-  };
+  xdg.mimeApps.defaultApplications =
+    {
+      "application/pdf" = [ "org.pwmt.zathura.desktop" ];
+      "application/epub+zip" = [ "org.pwmt.zathura.desktop" ];
+    }
+    // lib.genAttrs webMimeTypes (_: [ defaultBrowser.desktop ]);
 
   home.sessionVariables = {
     EDITOR = "nvim";
+    BROWSER = defaultBrowser.command;
   };
 
   programs.home-manager.enable = true;

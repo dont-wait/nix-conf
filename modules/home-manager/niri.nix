@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 let
+  browser = config.home.sessionVariables.BROWSER or "firefox";
   wallpaperDir = ../../dotfiles/bg;
   wallpaperPath = ../../dotfiles/bg/girl_buildings_city_1060155_1920x1080.jpg;
   swaybg = "${pkgs.swaybg}/bin/swaybg";
@@ -142,6 +143,14 @@ in
     }
 
     window-rule {
+        match app-id="^kitty$"
+        // kitty asks for blur itself (background_blur 1), but niri answers with
+        // xray by default: one blurred copy of the wallpaper, reused, so windows
+        // below never show through. Same fix as the Look rule above.
+        background-effect { xray false; }
+    }
+
+    window-rule {
         geometry-corner-radius 8
         clip-to-geometry true
     }
@@ -184,7 +193,7 @@ in
         Mod+D repeat=false { spawn "fuzzel"; }
         Alt+Space allow-inhibiting=false repeat=false { spawn "${pkgs.glib}/bin/gdbus" "call" "--session" "--dest" "com.look.Desktop" "--object-path" "/com/look/Desktop" "--method" "com.look.Desktop.Toggle"; }
 
-        Mod+Shift+F repeat=false { spawn "firefox"; }
+        Mod+Shift+F repeat=false { spawn "${browser}"; }
         Mod+Shift+D repeat=false { spawn "zathura"; }
         Mod+Shift+T repeat=false { spawn-sh "bash $HOME/.config/zathura/change-theme.bash"; }
         Mod+Shift+M repeat=false { spawn-sh "ghostty --title=kew-player -e bash -lc 'kew all shuffle'"; }

@@ -6,6 +6,7 @@
 }:
 let
   mod = "Mod4";
+  browser = config.home.sessionVariables.BROWSER or "firefox";
   wallpaperPath = "$HOME/Documents/git/nix-conf/dotfiles/bg/girl_buildings_city_1060155_1920x1080.jpg";
   scratchpadToggle = pkgs.writeShellScript "sway-scratchpad-toggle" ''
     set -eu
@@ -98,7 +99,7 @@ in
         "${mod}+Return" = "exec ghostty";
 
         # App shortcuts
-        "${mod}+Shift+f" = "exec firefox";
+        "${mod}+Shift+f" = "exec ${browser}";
         "${mod}+Shift+d" = "exec zathura";
         "${mod}+Shift+t" = "exec bash $HOME/.config/zathura/change-theme.bash";
         "${mod}+Shift+m" =
